@@ -30,7 +30,6 @@ Le choix dépend naturellement des médias visés : presse économique, industri
 
 *Exemple fictif à des fins d'illustration.*
 
-## \
 **L'importance d'un outil qui connaît les codes des RP**
 
 Les professionnels savent qu'un communiqué ne se résume pas à un texte bien écrit. Il doit apporter une information suffisamment précise pour être exploitée par un journaliste.
@@ -41,14 +40,13 @@ C'est l'approche retenue pour Assistant-RP, développé par des professionnels d
 
 Cette spécialisation vise à limiter les consignes répétitives nécessaires avec les outils généralistes et à faciliter l'obtention d'une première version adaptée au format attendu.
 
-## \
 **Le contrôle éditorial reste indispensable**
 
 Même avec un outil spécialisé, les chiffres, les citations, les dates et les caractéristiques techniques doivent être vérifiés et les sources partagées. Les éventuelles informations manquantes nécessitent un retour vers le client.
 
 Le professionnel conserve également la décision finale sur l'angle, la formulation et l'opportunité de diffuser l'annonce.
 
-L'intérêt d'une IA spécialisée réside dans la qualité du travail préparatoire qu'elle apporte et dans son intégration aux méthodes existantes.
+L'intérêt d'une IA spécialisée réside dans la qualité du travail préparatoire qu'elle apporte et dans son intégration aux méthodes existantes. 
 
 L'expérience de l'attaché de presse reste la référence. L'IA intervient comme un outil de production au service de cette expertise.
 
