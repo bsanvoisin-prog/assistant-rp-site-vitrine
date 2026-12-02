@@ -38,6 +38,6 @@ L'objectif est de faciliter la production documentaire et rédactionnelle, tout 
 
 Le bénéfice recherché est concret : consacrer moins de temps aux opérations préparatoires et davantage au contenu et à sa pertinence médiatique.
 
-**Dans le prochain épisode : comment garder la maîtrise éditoriale d'un communiqué rédigé avec l'IA.**
+**Dans le prochain épisode : [comment garder la maîtrise éditoriale d'un communiqué rédigé avec l'IA](https://assistant-rp.com/blog/2026-11-30-r%C3%A9diger-un-communiqu%C3%A9-avec-lia-sans-perdre-sa-ma%C3%AEtrise-%C3%A9ditoriale/).**
 
 *[Demandez une démo ](https://deploy-preview-11--charming-klepon-f8a3c3.netlify.app/#apercu)pour découvrir Assistant-RP.*
