@@ -10,7 +10,7 @@ tags: post
 ---
 ## **Le risque d'un texte correct, mais sans intérêt particulier**
 
-Un communiqué généré par une IA peut être parfaitement structuré et pourtant nécessiter une réécriture importante. Formulations trop promotionnelles, angles convenus, informations mal hiérarchisées : la qualité rédactionnelle apparente ne suffit pas à produire un contenu adapté aux médias. Pour les attachés de presse, l'enjeu consiste à utiliser l'IA sans multiplier les reprises et les vérifications.
+Un[ communiqué généré par une IA ](https://assistant-rp.com/blog/2026-11-22-communiqu%C3%A9-de-presse-et-ia-o%C3%B9-gagne-t-on-r%C3%A9ellement-du-temps/)peut être parfaitement structuré et pourtant nécessiter une réécriture importante. Formulations trop promotionnelles, angles convenus, informations mal hiérarchisées : la qualité rédactionnelle apparente ne suffit pas à produire un contenu adapté aux médias. Pour les attachés de presse, l'enjeu consiste à utiliser l'IA sans multiplier les reprises et les vérifications.
 
 Imaginons un brief annonçant l'ouverture d'une nouvelle usine.
 
@@ -50,7 +50,7 @@ L'intérêt d'une IA spécialisée réside dans la qualité du travail préparat
 
 L'expérience de l'attaché de presse reste la référence. L'IA intervient comme un outil de production au service de cette expertise.
 
-Retrouvez également notre premier épisode sur les gains de temps dans la rédaction d'un communiqué avec l'IA.
+Retrouvez également notre premier épisode sur les gains de temps dans[ la rédaction d'un communiqué avec l'IA.](https://assistant-rp.com/blog/2026-11-22-communiqu%C3%A9-de-presse-et-ia-o%C3%B9-gagne-t-on-r%C3%A9ellement-du-temps/)
 
 \
-**Prochain épisode :[ l](https://assistant-rp.com/blog/communique-presse-seo-geo)a place du communiqué de presse dans les stratégies SEO et GEO.**
+**Prochain épisode : la place du communiqué de presse dans les stratégies SEO et GEO.**
