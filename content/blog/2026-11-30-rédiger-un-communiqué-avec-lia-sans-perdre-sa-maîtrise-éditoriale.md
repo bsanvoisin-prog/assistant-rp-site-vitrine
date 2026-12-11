@@ -5,7 +5,7 @@ excerpt: "Un communiqué rédigé avec l’IA peut sembler abouti, mais nécessi
   nombreuses reprises : formulations trop commerciales, angles peu pertinents,
   informations mal hiérarchisées. L’enjeu pour les attachés de presse est de
   gagner du temps sans compromettre la qualité éditoriale."
-cover: /blog/uploads/maitrise_editoriale_ia_reduite.webp
+cover: /blog/uploads/assistant_rp_maitrise_editoriale_blog_1200x750.webp
 author: L'équipe Assistant-RP
 tags: post
 ---
