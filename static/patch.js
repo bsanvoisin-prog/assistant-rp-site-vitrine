@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Patch assistant-rp.com — 22/10/2026, mis à jour le 17/11/2026
+   Patch assistant-rp.com — 22/10/2026, mis à jour le 21/12/2026
    Ne modifie pas main.js. Injecte dans le DOM une fois le site React monté :
    1. Le composant "cibles" (3 profils à onglets) dans la section .promise
    2. Deux questions FAQ supplémentaires (Entreprise, engagement annuel)
@@ -29,6 +29,18 @@
       couvre toutes les popins à la fois.
    (Le correctif forçant l'affichage de "42 modules" a été retiré le
    23/10/2026 : décision d'équipe de ne plus afficher de comptage précis.)
+   8. (21/12) Popin "Charte éthique" dans le pied de page : une prospecte en
+      test a demandé une charte éthique sur l'usage de l'IA, qui n'existait
+      pas. Même mécanique que la popin "Demander une démo" (modale
+      .legal-modal construite par nos soins, pas par main.js) plutôt que
+      WHOLESALE_HTML : ce dernier ne réagit qu'aux TROIS popins déjà rendues
+      par React, impossible d'en ajouter une quatrième sans toucher à
+      main.js. Bouton ajouté dans le groupe de liens légaux du pied de page
+      (patchFooterCharteButton, même façon que patchCookiesFooter) ; même
+      texte que la charte publiée côté app (app.assistant-rp.com/index.html,
+      vueCharte()) — un seul texte de référence pour les deux. Ancre
+      assistant-rp.com/#charte au chargement, même mécanique que #demo
+      (voir patchOuvrirCharteDepuisHash).
    ========================================================================== */
 (function () {
   "use strict";
@@ -173,6 +185,21 @@
     '<section><h3>Cookies et mesure d’audience</h3><p>Le cookie de session maintient votre connexion pendant douze heures. Le panneau de gestion des cookies mémorise vos préférences.</p> <p>PostHog mesure, avec votre consentement, les contenus consultés et les étapes d’utilisation sur le site et dans l’application. Après connexion, les événements de navigation et d’utilisation peuvent être associés à votre compte pour analyser l’activation et la souscription. Cette mesure s’effectue sans enregistrement vidéo de session ni collecte du contenu de vos briefs, prompts ou documents.</p> <p>Vous pouvez refuser cette mesure ou retirer votre consentement à tout moment dans le panneau de gestion des cookies. Les durées de conservation de vos choix et des données de mesure d’audience sont de 12 mois.</p></section>',
     '<section><h3>Vos droits</h3><p>Selon le traitement, vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation du traitement ou leur portabilité. Vous pouvez vous opposer à un traitement fondé sur un intérêt légitime ou retirer votre consentement à tout moment.</p> <p>Adressez votre demande à <a href="mailto:contact@assistant-rp.com">contact@assistant-rp.com</a>. Si elle concerne des données confiées par une organisation cliente qui en est responsable, adressez-vous à cette organisation. FABS PARTNERS l’assiste conformément à l’accord de sous-traitance. Vous pouvez également déposer une réclamation auprès de la CNIL.</p></section>',
     '<section><h3>Avant de déposer un document</h3><p>Limitez les informations transmises à ce qui est nécessaire à votre demande. Pour un document sous embargo ou couvert par un accord de confidentialité, vérifiez que vos engagements autorisent la transmission de son texte à un prestataire externe. En cas de doute, utilisez une version expurgée ou travaillez sans document de référence.</p></section>',
+  ].join("");
+
+  /* Charte éthique (21/12) — même texte que vueCharte() côté app
+     (app.assistant-rp.com/index.html), qui rassemble des engagements déjà
+     présents — et déjà tenus — dans les CGU (articles 3, 6, 7, 8) et la
+     page Données ci-dessus : rien n'y est promis qui ne soit pas déjà vrai
+     ailleurs sur ce site. Pas de dépendance réseau, recopié tel quel comme
+     les trois autres textes légaux. */
+  var CHARTE_HTML = [
+    '<section><h3>Le contrôle humain reste la règle</h3><p>Assistant RP produit des propositions de rédaction ou d’analyse, jamais un contenu validé. Avant tout envoi, partage externe ou publication, une personne habilitée vérifie et valide le contenu final — faits, chiffres, noms, sources, citations, droits des tiers et embargos. Une citation attribuée à un porte-parole doit être vérifiée à la source ou approuvée par une personne habilitée. Ce principe est contractuel (CGU, article 8) : il ne se discute pas.</p></section>',
+    '<section><h3>Vos données ne servent pas à entraîner des modèles tiers</h3><p>Le contenu de vos briefs et le texte extrait de vos documents de référence sont transmis au fournisseur du modèle de langage, dans la limite nécessaire à la génération demandée. Pour les générations effectuées avec l’API commerciale d’Anthropic, ce prestataire indique ne pas utiliser par défaut les données transmises et les résultats générés pour entraîner ses modèles, et les supprimer sous 30 jours sauf exceptions prévues par la loi ou sa politique d’utilisation. Par souci d’exactitude : l’option de rétention nulle n’est pas activée pour Assistant RP à ce jour.</p></section>',
+    '<section><h3>La confidentialité est une obligation, pas une option</h3><p>L’accès aux documents transmis et aux résultats enregistrés est limité aux personnes habilitées et aux prestataires dont l’intervention est nécessaire à la fourniture, à la sécurisation ou au support du service — tous soumis à des obligations de confidentialité adaptées à leur rôle.</p> <p>Pour un document sous embargo ou couvert par un accord de confidentialité, vérifiez que vos propres engagements autorisent sa transmission à un prestataire externe. En cas de doute, utilisez une version expurgée ou travaillez sans document de référence.</p></section>',
+    '<section><h3>Des données que nous ne sommes pas conçus pour recevoir</h3><p>Assistant RP n’est pas pensé pour recevoir des données de santé, des informations bancaires, des identifiants confidentiels ou des documents couverts par un secret dont les règles excluent le recours à un prestataire externe. Le dépôt de ce type de contenu reste de la responsabilité du Client et de ses Utilisateurs, qui s’engagent à s’en abstenir.</p></section>',
+    '<section><h3>Dire clairement où l’IA intervient</h3><p>Assistant RP s’appuie sur un modèle de langage fourni par un prestataire tiers : ce n’est ni caché, ni habillé en « intelligence propriétaire ». Cette charte, comme nos conditions générales d’utilisation et notre politique de confidentialité, documente publiquement ce qui est transmis, à qui, et pour combien de temps.</p></section>',
+    '<section><h3>Un cadre qui s’inspire des standards du métier</h3><p>Le SYNAP (Syndicat National des Attachés de Presse et Conseillers en Relations Publiques) a publié en mars 2026 une charte de bonnes pratiques pour l’usage de l’IA générative en relations presse, articulée autour de cinq principes : véracité, confidentialité, indépendance, loyauté et responsabilité. Nous nous reconnaissons dans ce cadre et nous en inspirons, sans revendiquer de label ou de certification que nous ne détenons pas.</p></section>',
   ].join("");
 
   // Les trois popins (CGU, Mentions légales, Confidentialité) utilisent
@@ -443,6 +470,70 @@
     return true;
   }
 
+  // Popin "Charte éthique" (21/12, demande Bruno — voir le changelog en tête
+  // de fichier). Modale construite par nos soins comme celle de "Demander
+  // une démo" juste en dessous (classe .legal-modal/.legal-content déjà
+  // stylée par main.css, voir patchLegalContent plus haut pour le même
+  // habillage), pas une 4e entrée dans WHOLESALE_HTML : ce mécanisme ne
+  // réagit qu'aux popins déjà rendues par React (voir patchLegalContent),
+  // il ne sait pas en ajouter une nouvelle sans toucher à main.js.
+  function getCharteModal() {
+    var dlg = document.getElementById("charte-modal");
+    if (dlg) return dlg;
+    dlg = document.createElement("dialog");
+    dlg.id = "charte-modal";
+    dlg.className = "legal-modal";
+    dlg.setAttribute("aria-label", "Charte éthique");
+    dlg.innerHTML =
+      '<button type="button" class="legal-close" aria-label="Fermer la fenêtre">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>' +
+      "</button>" +
+      '<div class="legal-content"><h2>Charte éthique</h2>' +
+      '<p class="legal-notice">Des engagements déjà présents — et déjà tenus — dans nos conditions générales d’utilisation et notre politique de confidentialité, rassemblés ici en un seul endroit.</p>' +
+      CHARTE_HTML +
+      "</div>";
+    document.body.appendChild(dlg);
+    dlg.querySelector(".legal-close").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    return dlg;
+  }
+
+  function ouvrirCharteModal() {
+    var dlg = getCharteModal();
+    if (typeof dlg.showModal === "function") dlg.showModal();
+    else dlg.setAttribute("open", "");
+  }
+
+  // Même emplacement que "Gérer mes cookies" (groupe de liens légaux du
+  // pied de page), insérée juste avant lui pour garder l'ordre : Mentions
+  // légales, Confidentialité, CGU, Charte éthique, Gérer mes cookies.
+  function patchFooterCharteButton() {
+    var legal = document.querySelector("footer .legal-link");
+    if (!legal) return false;
+    var groupe = legal.parentElement;
+    if (groupe.querySelector(".legal-link-charte")) return false;
+    var btn = document.createElement("button");
+    btn.className = "legal-link legal-link-charte";
+    btn.type = "button";
+    btn.textContent = "Charte éthique";
+    btn.onclick = function () { ouvrirCharteModal(); };
+    var cookies = groupe.querySelector(".legal-link-cookies");
+    groupe.insertBefore(btn, cookies || null);
+    return true;
+  }
+
+  // assistant-rp.com/#charte ouvre directement la popin au chargement —
+  // même mécanique que #demo (patchOuvrirDemoDepuisHash) : la popin est à
+  // nous (créée par getCharteModal, pas par main.js), donc pas besoin
+  // d'attendre qu'un bouton du pied de page React soit monté.
+  function patchOuvrirCharteDepuisHash() {
+    if (document.documentElement.getAttribute("data-hash-charte-done") === "1") return false;
+    if (location.hash !== "#charte") return false;
+    document.documentElement.setAttribute("data-hash-charte-done", "1");
+    ouvrirCharteModal();
+    return true;
+  }
+
   // Demande de Bruno (17/11) : retirer le bandeau "En complément" (le livre
   // aux Éditions Kawa) — un article de blog couvre déjà le sujet. Le bloc a
   // un id stable (#pour-aller-plus-loin), repéré en inspectant la page en
@@ -660,6 +751,8 @@
     patchFaq();
     patchBlogNavLink();
     patchCookiesFooter();
+    patchFooterCharteButton();
+    patchOuvrirCharteDepuisHash();
     patchLegalContent();
     patchOuvrirDepuisHash();
     patchLogoScrollTop();
